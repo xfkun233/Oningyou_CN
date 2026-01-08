@@ -5,16 +5,6 @@ import sys
 import os
 from pathlib import Path
 
-def remove_ruby_tags(text):
-    """移除ruby标签，与extract_text.py中的函数保持一致"""
-    if not text:
-        return text
-    # 移除<ruby=*>和</ruby>标签，保留中间的汉字内容
-    ruby_pattern = r'<ruby=[^>]*>([^<]*)</ruby>'
-    # 用捕获组1（汉字部分）替换整个标签
-    cleaned_text = re.sub(ruby_pattern, r'\1', text)
-    return cleaned_text
-
 def load_translations_from_excel(excel_file):
     """从Excel文件中加载原文和译文的对应关系"""
     try:
@@ -77,8 +67,8 @@ def replace_text_in_json(json_file, translation_dict, output_file):
                                     if original_text and original_text.strip():
                                         total_checked += 1
                                         
-                                        # 移除ruby标签
-                                        cleaned_original = remove_ruby_tags(original_text)
+                                        # 直接使用原文本
+                                        cleaned_original = original_text
                                         
                                         # 保存原始的前后空格
                                         leading_spaces = ''

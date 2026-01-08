@@ -42,16 +42,6 @@ def is_pure_english(text):
     allowed_chars = string.ascii_letters + string.digits + string.punctuation + string.whitespace
     return all(char in allowed_chars for char in text)
 
-def remove_ruby_tags(text):
-    """移除ruby标签"""
-    if not text:
-        return text
-    # 移除<ruby=*>和</ruby>标签
-    ruby_pattern = r'<ruby=[^>]*>([^<]*)</ruby>'
-    # 用捕获组1替换整个标签
-    cleaned_text = re.sub(ruby_pattern, r'\1', text)
-    return cleaned_text
-
 def extract_text_from_json(json_file_path):
     """从JSON文件中提取文本"""
     try:
@@ -77,8 +67,8 @@ def extract_text_from_json(json_file_path):
                                 last_text.strip() != "" and 
                                 not is_pure_english(last_text) and
                                 is_japanese_text(last_text)):
-                                # 移除ruby标签，保留转义字符，只去除首尾空白
-                                cleaned_text = remove_ruby_tags(last_text).strip()
+                                # 保留转义字符，只去除首尾空白
+                                cleaned_text = last_text.strip()
                                 if cleaned_text:
                                     extracted_texts.append(cleaned_text)
                             
@@ -87,8 +77,8 @@ def extract_text_from_json(json_file_path):
                                   second_last_text.strip() != "" and 
                                   not is_pure_english(second_last_text) and
                                   is_japanese_text(second_last_text)):
-                                # 移除ruby标签，保留转义字符，只去除首尾空白
-                                cleaned_text = remove_ruby_tags(second_last_text).strip()
+                                # 保留转义字符，只去除首尾空白
+                                cleaned_text = second_last_text.strip()
                                 if cleaned_text:
                                     extracted_texts.append(cleaned_text)
         
